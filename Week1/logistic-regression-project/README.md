@@ -14,4 +14,4 @@
 1. `pip install -r requirements.txt`
 2. `streamlit run app.py`
 
-Live app: _paste your Streamlit link here_
+Live app: 
