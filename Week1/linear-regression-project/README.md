@@ -1,4 +1,4 @@
-# 💻 Laptop Deal Checker
+# Laptop Deal Checker
 
 A small web app that estimates what a laptop should cost from its specs, so you can tell whether an asking price is fair. It uses linear regression and runs in Streamlit.
 
