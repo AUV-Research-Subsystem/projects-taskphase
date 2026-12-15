@@ -1,10 +1,8 @@
 # Tumour Classifier (Logistic Regression)
 
-# 🩺 Tumour Classifier (Logistic Regression)
+# Tumour Classifier (Logistic Regression)
 
 Estimates the probability that a tumour is malignant from cell measurements, and lets you move the decision threshold to see the trade-off.
-
-**Live app:** [Streamlit link] · **Screenshot:** [image or "see notebook"]
 
 *Educational demo on a public dataset. Not medical advice.*
 
