@@ -1,18 +1,39 @@
 # Steam Game Success Predictor (Decision Tree)
 
-**Question:** using only facts known before launch, can we predict whether a Steam game ends up well reviewed? You can change the tree depth and watch training versus validation performance.
+Predicts whether a Steam game ends up well reviewed from facts known before launch, and lets you change the tree depth to see underfitting and overfitting.
 
-- **Data:** Kaggle "Steam Store Games" (`steam.csv`) in `data/`
-- **Target:** well reviewed = at least 80% positive reviews, among games with at least 50 reviews
-- **Features:** price, required age, achievements, release year/month, platforms, single/multi-player, 12 genre flags. Review counts, playtime and owner counts are NOT used, because they are only known after launch (leakage).
-- **Split:** 60/20/20 train/validation/test, stratified. The depth is chosen on validation F1 and the test set is scored once.
-- **Baseline:** always predict the most common outcome
-- **Metrics:** accuracy, precision, recall, F1, confusion matrix
-- **Limitation:** older snapshot; quality and marketing matter more than these features
+## The question
+Can price, genres, platforms, achievements and release date tell us whether a game will be well reviewed? A developer could use this to judge risk early.
 
-## Run
-1. Download `steam.csv` from Kaggle and put it in `data/`.
-2. `pip install -r requirements.txt`
-3. `streamlit run app.py`
+## Data
+Kaggle "Steam Store Games" (`data/steam.csv`).
 
-Live app: _paste your Streamlit link here_
+| | |
+|---|---|
+| **Target** | Well reviewed = at least 80% positive reviews, among games with at least 50 reviews |
+| **Features** | Price, required age, achievements, release year and month, platforms, single/multi-player, 12 genre flags |
+| **Left out on purpose** | Review counts, playtime and owner counts. They only exist after launch, so using them would leak the answer. |
+
+## Method
+1. Split 60% train, 20% validation, 20% test (stratified).
+2. Compare a decision tree against a baseline that always predicts the most common outcome.
+3. Compare training and validation scores across depths 1–15. The chosen depth is the simplest tree within 0.005 of the best validation F1 (**depth [ ]**).
+4. Score the test set once at that depth.
+
+## Results (test set)
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Baseline | [ ] | [ ] | [ ] | [ ] |
+| Decision tree | [ ] | [ ] | [ ] | [ ] |
+
+Underfitting / overfitting: [one sentence from the depth chart, for example which depth underfits and where training and validation start to diverge]
+
+## Limitations
+Older snapshot of Steam. Quality, marketing and community matter more than these features, so only a modest gain over the baseline is expected. The tree shows association, not cause.
+
+## Run it
+```
+pip install -r requirements.txt
+cd Week1/decision-tree-project
+streamlit run app.py
+```
