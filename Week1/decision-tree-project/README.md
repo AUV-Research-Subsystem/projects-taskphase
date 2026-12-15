@@ -17,7 +17,7 @@ Kaggle "Steam Store Games" (`data/steam.csv`).
 ## Method
 1. Split 60% train, 20% validation, 20% test (stratified).
 2. Compare a decision tree against a baseline that always predicts the most common outcome.
-3. Compare training and validation scores across depths 1–15. The chosen depth is the simplest tree within 0.005 of the best validation F1 (**depth [ ]**).
+3. Compare training and validation scores across depths 1–15. The chosen depth is the simplest tree within 0.005 of the best validation.
 4. Score the test set once at that depth.
 
 ## Limitations
