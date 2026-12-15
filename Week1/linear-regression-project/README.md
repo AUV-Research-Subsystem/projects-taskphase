@@ -25,12 +25,6 @@ Kaggle's "Laptop Price - dataset" (`laptop_price.csv`, about 1,300 listings).
 4. Judge both on MAE, RMSE and R², checking training against validation to see how well the model generalises.
 5. Evaluate on the test set once, at the end.
 
-## Results (test set)
-| Model | MAE (€) | RMSE (€) |
-|---|---|---|
-| Baseline (median price) | [value] | [value] |
-| Linear regression | [value] | [value] |
-
 ## Limitations
 The prices are from an old snapshot, so they are out of date. The model can't see condition, seller, or the exact CPU and GPU model. Treat the estimate as a rough guide, not a valuation.
 
