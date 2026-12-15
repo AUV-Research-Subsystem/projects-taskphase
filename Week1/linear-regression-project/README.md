@@ -15,4 +15,4 @@
 3. `python train.py`  (creates `model.joblib`, `metrics.json`, `error_plot.png`, `worst_errors.csv`)
 4. `streamlit run app.py`
 
-Live app: _paste your Streamlit link here_
+Live app: 
