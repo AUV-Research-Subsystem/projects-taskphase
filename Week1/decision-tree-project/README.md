@@ -20,14 +20,6 @@ Kaggle "Steam Store Games" (`data/steam.csv`).
 3. Compare training and validation scores across depths 1–15. The chosen depth is the simplest tree within 0.005 of the best validation F1 (**depth [ ]**).
 4. Score the test set once at that depth.
 
-## Results (test set)
-| Model | Accuracy | Precision | Recall | F1 |
-|---|---|---|---|---|
-| Baseline | [ ] | [ ] | [ ] | [ ] |
-| Decision tree | [ ] | [ ] | [ ] | [ ] |
-
-Underfitting / overfitting: [one sentence from the depth chart, for example which depth underfits and where training and validation start to diverge]
-
 ## Limitations
 Older snapshot of Steam. Quality, marketing and community matter more than these features, so only a modest gain over the baseline is expected. The tree shows association, not cause.
 
