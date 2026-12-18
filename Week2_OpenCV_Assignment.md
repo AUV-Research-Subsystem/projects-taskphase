@@ -155,7 +155,7 @@ For Route B, submit **one Jupyter notebook or a detailed `Week2/README.md`**. Us
 14. What are image pyramids and keypoints for? You may answer from a small experiment or from the learning resources.
 15. What is one OpenCV fundamental you understand well now, and one that still feels confusing?
 
-## Submit by Sunday night
+## Submit by Monday night
 
 On your own GitHub branch, make a `Week2/` folder containing your three projects and **one** presentation route:
 
