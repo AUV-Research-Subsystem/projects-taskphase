@@ -1,6 +1,6 @@
 # Week 2: OpenCV Image Lab — Explore Images from Pixels to Features
 
-**Deadline: Sunday night, December 20, 2026**
+**Deadline: Monday night, 11:59pm, December 21, 2026**
 
 This week is a hands-on overview of **core OpenCV image-processing fundamentals**. You will build three small tools using underwater photographs: an image and filter studio, a color-and-shape explorer, and an edge-and-feature investigator. The projects teach general image-processing skills; the underwater images are simply the shared material you will experiment on.
 
