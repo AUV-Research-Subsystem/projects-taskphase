@@ -15,7 +15,7 @@ q1.How does OpenCV represent a color image? What confusing result can happen if 
 OpenCV represents an image with the  help of pixels and the pixels are represented in an array [height,width,colorchannels]. By default, openCV uses BGR (Blue,Green,Red) but Streamlit requires a RGB representation.
 If BGR is  treated as RGB then the image is modified and displayed incorrectly. Shape tells us the array [height, width, channels] and dtype gives us the type of data used to represent pixel values.
 
-Example: [Example_15003.png](screenshots/Screenshot%202026-12-19%20164443.png)
+Example: [Question1](screenshots/Question1.png)
 
 q2.What did cropping, resizing, rotating, or flipping do to the image? How can interpolation change fine details?
 Resizing the image changes the width and height  of the  image.Interpolation determines how OpenCV calculates pixel values when the image dimensions change.Keeping the scale at 25%, i changed the interpolation.Resulted in a smoother transition in Linear than in nearest neighbour.Area and linear gave similar results for image 15003.png.
