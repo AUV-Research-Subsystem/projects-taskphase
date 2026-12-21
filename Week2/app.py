@@ -3,6 +3,7 @@ import cv2
 import numpy as np
 import sys
 import matplotlib.pyplot as plt
+import re
 from pathlib import Path
 
 project1_path=(
@@ -365,9 +366,25 @@ with tab3:
                 "not recognised objects."
             )
 with tab4:
-
     st.header("Experiment Notes")
 
-    report_path=Path(__file__).reolve().parent/"README.md"
+    report_path = Path(__file__).resolve().parent / "README.md"
 
-    st.markdown(report_path.read_text(encoding="utf-8"))
+    report = report_path.read_text(encoding="utf-8")
+
+    parts = re.split(r"(!\[[^\]]*\]\([^)]+\))", report)
+
+    for part in parts:
+        match = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", part)
+
+        if match:
+            caption, filename = match.groups()
+            image_path = report_path.parent / filename
+
+            if image_path.is_file():
+                st.image(str(image_path), caption=caption)
+            else:
+                st.warning(f"Image not found: {filename}")
+
+        else:
+            st.markdown(part)
