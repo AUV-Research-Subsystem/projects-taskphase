@@ -1,0 +1,80 @@
+project,image,operation,settings,measurements
+P1,UIEB_306.png,inspect,none,width=800; height=450; channels=3; mean_b=131.5778; mean_g=83.7391; mean_r=9.8429; red_pixels_below_20=0.9871
+P1,UIEB_252.png,crop+resize x6,"crop=(60,50)-(140,110) interp=nearest",sharpness=90.0754
+P1,UIEB_252.png,crop+resize x6,"crop=(60,50)-(140,110) interp=linear",sharpness=2.27
+P1,UIEB_252.png,crop+resize x6,"crop=(60,50)-(140,110) interp=cubic",sharpness=2.2019
+P1,UIEB_414.png,downscale 0.25,nearest vs area,sharp_nearest=4585.9553; sharp_area=1046.7759
+P1,UIEB_36.png,original,original,laplacian_var=559.3054; ratio_to_original=1.0
+P1,UIEB_36.png,box blur k=7,k=7,laplacian_var=5.4961; ratio_to_original=0.0098
+P1,UIEB_36.png,Gaussian k=7,k=7,laplacian_var=10.239; ratio_to_original=0.0183
+P1,UIEB_36.png,median k=7,k=7,laplacian_var=18.0796; ratio_to_original=0.0323
+P1,UIEB_36.png,"bilateral d=9, σc=75, σs=75","bilateral d=9, σc=75, σs=75",laplacian_var=87.336; ratio_to_original=0.1562
+P1,UIEB_36.png,"sharpen (3x3, amount 1)","sharpen (3x3, amount 1)",laplacian_var=13946.4489; ratio_to_original=24.9353
+P1,UIEB_414.png,median blur sweep,k=3,laplacian_var=218.8516
+P1,UIEB_414.png,median blur sweep,k=9,laplacian_var=16.7979
+P1,UIEB_414.png,median blur sweep,k=21,laplacian_var=3.3723
+P1,UIEB_180.png,CLAHE sweep,clip=1.0 tile=8,rms_contrast=21.3685; laplacian_var=170.1602
+P1,UIEB_180.png,CLAHE sweep,clip=2.5 tile=8,rms_contrast=25.5659; laplacian_var=420.3306
+P1,UIEB_180.png,CLAHE sweep,clip=12.0 tile=8,rms_contrast=43.3363; laplacian_var=2375.4552
+P1,UIEB_306.png,equalizeHist (Y),global,rms_before=11.2418; rms_after=70.348; laplacian_before=41.2052; laplacian_after=601.7871
+P1,UIEB_504.png,brightness/contrast,alpha=2.2 beta=-60,clipped_before=0.0; clipped_after=0.1754
+P1,UIEB_504.png,sharpen,amount=2,laplacian_before=65.5348; laplacian_after=3798.567
+P1,UIEB_0.png,CLAHE,clip=2 tile=8,rms_before=36.2359; rms_after=43.5473; mean_r_before=22.8993; mean_r_after=33.0424
+P1,UIEB_18.png,CLAHE,clip=2 tile=8,rms_before=36.2091; rms_after=44.8386; mean_r_before=74.9911; mean_r_after=68.6125
+P1,UIEB_180.png,CLAHE,clip=2 tile=8,rms_before=18.4536; rms_after=24.1613; mean_r_before=125.8744; mean_r_after=123.6177
+P1,UIEB_270.png,CLAHE,clip=2 tile=8,rms_before=41.7024; rms_after=52.311; mean_r_before=51.3668; mean_r_after=67.7895
+P1,UIEB_504.png,CLAHE,clip=2 tile=8,rms_before=22.7914; rms_after=35.9128; mean_r_before=67.0699; mean_r_after=76.3901
+P1,UIEB_612.png,CLAHE,clip=2 tile=8,rms_before=33.9717; rms_after=41.1626; mean_r_before=12.7858; mean_r_after=33.9863
+P1,UIEB_666.png,CLAHE,clip=2 tile=8,rms_before=42.4734; rms_after=46.1955; mean_r_before=81.8084; mean_r_after=72.8148
+P1,UIEB_846.png,CLAHE,clip=2 tile=8,rms_before=43.7399; rms_after=47.2743; mean_r_before=139.2444; mean_r_after=128.1243
+P2,UIEB_594.png,HSV range + open5 + close9,"lo=(5, 120, 90) hi=(25, 255, 255)",area=66832.0; bbox_w=406; bbox_h=254; circularity=0.2903; extent=0.6481
+P2,UIEB_594.png,HSV range + open5 + close9,"lo=(5, 120, 90) hi=(25, 255, 255)",area=1093.0; bbox_w=73; bbox_h=29; circularity=0.2483; extent=0.5163
+P2,UIEB_666.png,HSV vs Otsu vs adaptive,"hsv lo=(10, 120, 90) hi=(35, 255, 255); otsu inv=False",hsv_cov=0.1511; otsu_T=143.0; otsu_cov=0.3176; adaptive_cov=0.8188
+P2,UIEB_612.png,HSV vs Otsu vs adaptive,"hsv lo=(0, 0, 0) hi=(179, 255, 45); otsu inv=True",hsv_cov=0.0672; otsu_T=72.0; otsu_cov=0.4713; adaptive_cov=0.1767
+P2,UIEB_666.png,morphology,raw mask,n_contours=5; coverage=0.1563; largest_area=72970.0
+P2,UIEB_666.png,morphology,erode k=7,n_contours=4; coverage=0.1175; largest_area=60625.0
+P2,UIEB_666.png,morphology,dilate k=7,n_contours=2; coverage=0.1825; largest_area=82924.0
+P2,UIEB_666.png,morphology,open k=7,n_contours=6; coverage=0.1485; largest_area=69329.5
+P2,UIEB_666.png,morphology,close k=7,n_contours=1; coverage=0.1668; largest_area=77813.5
+P2,UIEB_666.png,morphology,close k=31 (too big),n_contours=1; coverage=0.1816; largest_area=82114.5
+P2,UIEB_846.png,FAIL similar colours,"lo=(15, 120, 90) hi=(35, 255, 255)",hsv_cov=0.3522; largest_area=64217.0; otsu_cov=0.3791
+P2,UIEB_162.png,FAIL dark lighting,"lo=(0, 0, 0) hi=(179, 255, 60) close7",hsv_cov=0.4206; largest_area=150573.5; n_contours=13
+P2,UIEB_0.png,HSV range + open5 vs Otsu,"deep blue: lo=(95, 150, 40) hi=(125, 255, 255)",hsv_cov=0.9907; n_contours=1; otsu_T=111.0; otsu_cov=0.4178
+P2,UIEB_18.png,HSV range + open5 vs Otsu,"green seagrass/water: lo=(35, 60, 40) hi=(85, 255, 255)",hsv_cov=0.2698; n_contours=5; otsu_T=127.0; otsu_cov=0.3764
+P2,UIEB_36.png,HSV range + open5 vs Otsu,"red/pink coral (wraps): lo=(160, 60, 60) hi=(10, 255, 255)",hsv_cov=0.0732; n_contours=1; otsu_T=146.0; otsu_cov=0.3698
+P2,UIEB_270.png,HSV range + open5 vs Otsu,"orange suit + lit reef: lo=(5, 120, 90) hi=(25, 255, 255)",hsv_cov=0.0353; n_contours=2; otsu_T=68.0; otsu_cov=0.33
+P2,UIEB_378.png,HSV range + open5 vs Otsu,"yellow fins (hue ~41): lo=(25, 80, 150) hi=(50, 255, 255)",hsv_cov=0.011; n_contours=3; otsu_T=109.0; otsu_cov=0.2663
+P2,UIEB_396.png,HSV range + open5 vs Otsu,"yellow fish: lo=(20, 120, 120) hi=(35, 255, 255)",hsv_cov=0.0065; n_contours=2; otsu_T=127.0; otsu_cov=0.1448
+P2,UIEB_594.png,HSV range + open5 vs Otsu,"orange sea fan: lo=(5, 120, 90) hi=(25, 255, 255)",hsv_cov=0.1648; n_contours=3; otsu_T=99.0; otsu_cov=0.3676
+P2,UIEB_666.png,HSV range + open5 vs Otsu,"yellow coral: lo=(10, 120, 90) hi=(35, 255, 255)",hsv_cov=0.1511; n_contours=2; otsu_T=143.0; otsu_cov=0.3176
+P3,UIEB_252.png,Sobel vs Laplacian vs Canny,gauss3; sobel k3 t80; canny 50/150,sobel_density=0.1613; canny_density=0.0665
+P3,UIEB_0.png,method compare,gauss5; sobel t70; lap t70; canny 40/120,sobel=0.1915; laplacian=0.1515; canny=0.0276
+P3,UIEB_378.png,method compare,gauss5; sobel t70; lap t70; canny 40/120,sobel=0.0945; laplacian=0.1012; canny=0.0573
+P3,UIEB_414.png,blur before Canny (helps),gauss k=1; canny 50/150,density=0.214
+P3,UIEB_414.png,blur before Canny (helps),gauss k=5; canny 50/150,density=0.0417
+P3,UIEB_414.png,blur before Canny (helps),gauss k=9; canny 50/150,density=0.005
+P3,UIEB_612.png,blur before Canny (hurts),gauss k=1; canny 50/150; zoom y150:450 x300:600,density=0.0615
+P3,UIEB_612.png,blur before Canny (hurts),gauss k=5; canny 50/150; zoom y150:450 x300:600,density=0.0123
+P3,UIEB_612.png,blur before Canny (hurts),gauss k=9; canny 50/150; zoom y150:450 x300:600,density=0.0037
+P3,UIEB_0.png,Canny threshold sweep,gauss5; 10/30,density=0.1611
+P3,UIEB_0.png,Canny threshold sweep,gauss5; 50/150,density=0.0097
+P3,UIEB_0.png,Canny threshold sweep,gauss5; 120/250,density=0.0006
+P3,UIEB_0.png,Canny auto,gauss5; 66/131,density=0.0103
+P3,UIEB_378.png,pyramid,level 0 800x502; gauss3; canny 50/150,density=0.0643
+P3,UIEB_378.png,pyramid,level 1 400x251; gauss3; canny 50/150,density=0.0712
+P3,UIEB_378.png,pyramid,level 2 200x126; gauss3; canny 50/150,density=0.1043
+P3,UIEB_378.png,pyramid,level 3 100x63; gauss3; canny 50/150,density=0.1379
+P3,UIEB_666.png,ORB match,original vs rotated 30°; nfeatures=1000 ratio=0.75,kp_a=1000; kp_b=1000; good=543; ransac_inliers=543
+P3,UIEB_666.png,ORB match,original vs perspective tilt 0.3; nfeatures=1000 ratio=0.75,kp_a=1000; kp_b=1000; good=257; ransac_inliers=254
+P3,UIEB_666.png,ORB match,original vs half size; nfeatures=1000 ratio=0.75,kp_a=1000; kp_b=879; good=265; ransac_inliers=263
+P3,UIEB_666.png,ORB match,original vs blurred k=9; nfeatures=1000 ratio=0.75,kp_a=1000; kp_b=1000; good=486; ransac_inliers=481
+P3,UIEB_18.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 71/140,fixed=0.0371; auto=0.0288
+P3,UIEB_36.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 90/179,fixed=0.0288; auto=0.0045
+P3,UIEB_162.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 31/62,fixed=0.0114; auto=0.0487
+P3,UIEB_180.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 88/175,fixed=0.0005; auto=0.0001
+P3,UIEB_270.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 34/69,fixed=0.0484; auto=0.0863
+P3,UIEB_306.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 46/91,fixed=0.0037; auto=0.0043
+P3,UIEB_396.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 64/129,fixed=0.0459; auto=0.0452
+P3,UIEB_504.png,fixed vs auto Canny,gauss5; fixed 50/150; auto 64/129,fixed=0.0003; auto=0.0017
+P3,UIEB_306.png,FAIL low contrast,gauss5 canny 50/150 vs CLAHE2.5 first,plain=0.0037; clahe=0.007; clahe_low_thresh=0.0405
+P3,UIEB_180.png,FAIL low contrast,gauss5 canny 50/150 vs CLAHE2.5 first,plain=0.0005; clahe=0.0211; clahe_low_thresh=0.0791
