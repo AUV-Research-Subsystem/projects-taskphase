@@ -1,6 +1,6 @@
 # Week 2: OpenCV Image Lab
 
-Dataset: [link to the Kaggle dataset]
+Dataset: https://www.kaggle.com/datasets/larjeck/uieb-dataset-raw
 
 ## Project 1: Pixel & Filter Studio
 
@@ -121,6 +121,64 @@ Q9. In Project 3, compare Sobel with Canny. What boundaries did each show or mis
 ![Sobel, Canny, and blurred Canny on 10139.png](screenshots/p3_10139_edges.png)
 10139.png, Sobel shows soft, thick gradients everywhere: the fish outline, the spots on its body, the seagrass clutter and even faint changes in the sand. Canny gives thin, clean, one-pixel edges, so the fish outline is much clearer, but it keeps only the stronger edges and drops the weaker ones, like the soft shadow boundary on the sand. Sobel marks many edges that aren't clear boundaries but is noisy and hard to use directly, while Canny is cleaner but can miss faint boundaries.
 
-Q10.How did blur, edge thresholds, and image scale change the result? Include one example where a useful detail disappeared.
-![Sobel, Canny, and blurred Canny on 112_img_.png](screenshots/p3_112_img__edges.png)
-Blur cut the edge pixels sharply: from 10,716 to 2,741 on 10139, from 5,261 to 1,697 on 896, and from 20,134 to 5,273 on 112. Most of what it removed was noise and fine texture, but useful detail went too: In the 896 figure, the thin edges on the left side stayed, and the fainter ones in the middle and right disappeared.
+Q10. How did blur, edge thresholds, and image scale change the result? Include one example where a useful detail disappeared.
+
+Blur cut the edge pixels sharply: from 10,716 to 2,741 on 10139, from 5,261 to 1,697 on 896, and from 20,134 to 5,273 on 112. Most of what it removed was noise and fine texture, but useful detail went too: in the 896 figure, the thin edges on the left side stayed, and the fainter ones in the middle and right disappeared.
+
+![Sobel, Canny, and blurred Canny on 896_img_.png](screenshots/p3_896_img__edges.png)
+
+Halving the image size with pyrDown kept the outline of the animal, but much of the fine seagrass texture was lost or merged. The share of edge pixels rose from 4.5% to 5.4%, but the actual number fell, because the smaller image has only a quarter as many pixels.
+
+![Canny at full size and pyramid level 1 on 10139.png](screenshots/p3_pyramid.png)
+
+Raising the thresholds gave fewer edges on 10139: 15,542 pixels at 30/100, 10,383 at 50/150 and 4,545 at 100/200. Lower thresholds keep weaker edges, while higher ones keep only those that start from a strong brightness change.
+At 30/100 the seabed is crowded with small edges and the spots on the animal show clearly. At 100/200 much of the seagrass texture and most of the spots are gone, and the lower and rear parts of the animal's outline disappear. This is an example of a useful detail being lost, because the outline is no longer complete.
+
+![Canny at three threshold pairs on 10139.png](screenshots/p3_thresholds.png)
+
+Q11. Which project result was most surprising?
+
+The most surprising result was on 896_img_.png with Canny 50/150. The fish is easy to see in the grayscale image, but Canny showed only broken bits of it, and after a 5x5 Gaussian blur its outline was gone. I expected a large object in the centre to give a clear edge. A likely reason is that the contrast between the fish and the water is too low for these thresholds. Next I would test lower thresholds, such as 30/100.
+
+![Sobel, Canny, and blurred Canny on 896_img_.png](screenshots/p3_896_img__edges.png)
+
+Q12. Show at least one failure from each project.
+
+Project 1: median blur, kernel 21, on 10139.png
+- What went wrong: the seagrass turned into soft blobs and the spots on the animal mostly disappeared.
+- Likely reason: the kernel is much larger than these details, so the median replaces them with the surrounding colour.
+- Next test: kernel 3 or 5.
+
+![Median 21 failure](screenshots/p1_failure_median21.png)
+
+Project 2: HSV mask on 112_img_.png
+- What went wrong: the mask broke into 162 contours over the divers and the lower background, with no clear target.
+- Likely reason: the teal haze puts many unrelated pixels inside the green hue range.
+- Next test: correct the colour cast before thresholding.
+
+![HSV failure](screenshots/p2_112_img__hsv.png)
+
+Project 3: Canny 50/150 on 112_img_.png
+- What went wrong: most edges came from bubbles, and the divers' outlines were barely captured.
+- Likely reason: the haze lowers contrast, so the divers' edges are too weak for these thresholds, while bubbles have sharp bright edges.
+- Next test: apply CLAHE first, then try lower thresholds such as 30/100.
+
+![Canny failure](screenshots/p3_112_img__edges.png)
+Q13. Which results are visual judgments, and which are measurements? What can your measurements not prove?
+
+My measurements are the numbers the code calculated. These include the image width, height, channels and data type, the pixel counts in the histogram, the contour counts and areas in Project 2, and the edge pixel counts and for blur, thresholds and scale in Project 3.
+
+My visual judgments are what I decided by looking at the images. These include what resizing, rotating, flipping and cropping changed, nearest neighbour looking blockier than bicubic, which filters kept edges or lost detail, how CLAHE and histogram equalization changed the contrast, what the grayscale and HSV views showed or hid, the HSV mask picking up seagrass better than the Otsu mask, what morphology removed, and the differences between Sobel and Canny.
+
+The measurements cannot prove that a result is correct. A contour count is not a count of real objects, and a contour area does not say what the region is. Fewer edge pixels does not mean a better result, because useful edges can be removed along with noise.
+
+Q14. What are image pyramids and keypoints for?
+
+An image pyramid is a set of copies of the same image at smaller and smaller sizes. It helps a program work with things that may appear large or small, because the same method can be run at every level. It also saves time, since smaller images have fewer pixels to process.
+
+Keypoints are distinctive points in an image, such as corners or textured spots, that can be found again in another view of the same scene. A method such as ORB finds these points and describes the area around each one, so they can be matched between two images, for example an original and a rotated copy. This is useful for aligning images, stitching them together and tracking movement. A keypoint does not tell the program what the object is. I did not test keypoints myself, so this part is based on the learning resources.
+Q15. What is one OpenCV fundamental you understand well now, and one that still feels confusing?
+
+One thing I understand better now is how Canny thresholds change the result. Low thresholds such as 30/100 keep many weak edges, including fine seabed texture, while high thresholds such as 100/200 keep fewer edges and can break the outline of an object.
+
+One thing I still find confusing is how to interpret what the output images show, especially when comparing scales. The percentage of edge pixels went up at half size even though the actual number of edge pixels went down. I want to practise comparing results using both the numbers and the pictures.
